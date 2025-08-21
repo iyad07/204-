@@ -8,9 +8,9 @@ import java.io.*;
 public class UGNavigateTestSuite {
     
     public static void main(String[] args) {
-        System.out.println("🏛️  UG NAVIGATE - COMPREHENSIVE ALGORITHM TEST SUITE");
-        System.out.println("====================================================");
-        System.out.println("Testing all implemented algorithms and techniques...\n");
+        System.out.println("🚀  CAMPUSPATH PRO - ADVANCED ALGORITHM VALIDATION SUITE");
+        System.out.println("========================================================");
+        System.out.println("Validating cutting-edge pathfinding and optimization algorithms...\n");
         
         try {
             // Test 1: Algorithm Implementation

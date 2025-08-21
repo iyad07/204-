@@ -56,8 +56,8 @@ public class ReadCSV {
             System.out.println("Error parsing distance data. Using default value of 0.0");
         }
 
-        System.out.println("🏛️  UG NAVIGATE - COMPREHENSIVE ROUTE ANALYSIS");
-        System.out.println("================================================");
+        System.out.println("🚀  CAMPUSPATH PRO - INTELLIGENT ROUTE OPTIMIZER");
+        System.out.println("===============================================");
         System.out.println("Start Location: " + start_location);
         System.out.println("Destination: " + destination);
         System.out.println("Direct Distance: " + actual_distance + " km");

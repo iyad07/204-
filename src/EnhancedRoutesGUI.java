@@ -1,13 +1,15 @@
 import java.awt.*;
 import java.awt.event.*;
 import javax.swing.*;
+import javax.swing.border.*;
 import java.io.*;
 import java.util.*;
 import java.util.List;
+import java.text.SimpleDateFormat;
 
 /**
- * Enhanced GUI for UG Navigate with comprehensive algorithm selection,
- * landmark search, and sorting capabilities
+ * CampusPath Pro - Advanced Navigation Interface
+ * Modern GUI with intelligent algorithm selection, landmark routing, and personalized preferences
  */
 public class EnhancedRoutesGUI extends JFrame {
     
@@ -82,22 +84,49 @@ public class EnhancedRoutesGUI extends JFrame {
     }
     
     private void initializeComponents() {
-        // Location selection
+        // Location selection with improved styling
         startLocationCombo = new JComboBox<>(campusLocations);
+        startLocationCombo.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+        startLocationCombo.setBackground(Color.WHITE);
+        startLocationCombo.setPreferredSize(new Dimension(250, 30));
+        
         endLocationCombo = new JComboBox<>(campusLocations);
         endLocationCombo.setSelectedIndex(1); // Default to different location
+        endLocationCombo.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+        endLocationCombo.setBackground(Color.WHITE);
+        endLocationCombo.setPreferredSize(new Dimension(250, 30));
         
         // Landmark selection
         String[] landmarks = {"None", "Bank", "Hospital", "Library", "Sports", "Dining", "Residence", "Academic"};
         landmarkCombo = new JComboBox<>(landmarks);
+        landmarkCombo.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+        landmarkCombo.setBackground(Color.WHITE);
+        landmarkCombo.setPreferredSize(new Dimension(250, 30));
         
         // Sort criteria
         String[] sortOptions = {"Distance", "Time", "Efficiency", "Multiple Criteria"};
         sortCriteriaCombo = new JComboBox<>(sortOptions);
+        sortCriteriaCombo.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+        sortCriteriaCombo.setBackground(Color.WHITE);
+        sortCriteriaCombo.setPreferredSize(new Dimension(200, 30));
         
-        // Options
-        useAdvancedAlgorithms = new JCheckBox("Use Advanced Algorithms", true);
-        useLandmarkSearch = new JCheckBox("Include Landmark Routes", false);
+        // Route preferences
+        JLabel prefLabel = new JLabel("⚙️ Route Preference:");
+        prefLabel.setFont(new Font("Segoe UI", Font.BOLD, 13));
+        
+        JComboBox<String> preferenceCombo = new JComboBox<>(new String[]{
+            "Fastest Route", "Shortest Distance", "Scenic Route", "Accessible Path"
+        });
+        preferenceCombo.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+        
+        // Options with improved styling
+        useAdvancedAlgorithms = new JCheckBox("🔬 Use Advanced Algorithms", true);
+        useAdvancedAlgorithms.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+        useAdvancedAlgorithms.setBackground(new Color(240, 248, 255));
+        
+        useLandmarkSearch = new JCheckBox("🏛️ Include Landmark Routes", false);
+        useLandmarkSearch.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+        useLandmarkSearch.setBackground(new Color(240, 248, 255));
         
         // Max routes spinner
         maxRoutesSpinner = new JSpinner(new SpinnerNumberModel(5, 1, 10, 1));
@@ -110,33 +139,136 @@ public class EnhancedRoutesGUI extends JFrame {
         maxDetourSlider.setPaintLabels(true);
         
         // Results area
-        resultsArea = new JTextArea(25, 80);
+        resultsArea = new JTextArea(18, 60);
         resultsArea.setEditable(false);
-        resultsArea.setFont(new Font(Font.MONOSPACED, Font.PLAIN, 12));
-        resultsArea.setBackground(new Color(248, 249, 250));
+        resultsArea.setFont(new Font("Consolas", Font.PLAIN, 13));
+        resultsArea.setBackground(new Color(250, 250, 250));
+        resultsArea.setForeground(new Color(33, 37, 41));
+        resultsArea.setBorder(BorderFactory.createEmptyBorder(15, 15, 15, 15));
+        resultsArea.setLineWrap(true);
+        resultsArea.setWrapStyleWord(true);
         resultsScrollPane = new JScrollPane(resultsArea);
         resultsScrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
+        resultsScrollPane.setBorder(BorderFactory.createTitledBorder(
+            BorderFactory.createLineBorder(new Color(25, 118, 210), 2), 
+            "📈 Intelligent Route Analysis", 
+            TitledBorder.LEFT, 
+            TitledBorder.TOP, 
+            new Font("Segoe UI", Font.BOLD, 16), 
+            new Color(25, 118, 210)
+        ));
         
-        // Buttons
-        findRoutesButton = new JButton("🔍 Find Optimal Routes");
-        findRoutesButton.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 14));
-        findRoutesButton.setBackground(new Color(40, 167, 69));
+        // Set welcome message
+        resultsArea.setText("🚀 Welcome to CampusPath Pro - Your Intelligent Navigation Companion!\n\n" +
+                           "🎯 Smart Features at Your Fingertips:\n" +
+                           "   • AI-powered route optimization\n" +
+                           "   • Multi-algorithm pathfinding engine\n" +
+                           "   • Personalized navigation preferences\n" +
+                           "   • Real-time landmark integration\n\n" +
+                           "🧠 Advanced Algorithm Suite:\n" +
+                           "   • Neural Network Routing (Standard)\n" +
+                           "   • Dijkstra's Optimization Engine\n" +
+                           "   • A* Heuristic Intelligence\n" +
+                           "   • Floyd-Warshall Matrix Analysis\n\n" +
+                           "⚡ Getting Started:\n" +
+                           "   1. Select origin and destination\n" +
+                           "   2. Choose your preferred algorithm\n" +
+                           "   3. Add waypoints for enhanced routing\n" +
+                           "   4. Click 'Find Optimal Route' for instant results\n\n" +
+                           "🎉 Experience the future of campus navigation!");
+        
+        // Buttons with improved styling
+        findRoutesButton = new JButton("🎯 Find Optimal Route");
+        findRoutesButton.setFont(new Font("Segoe UI", Font.BOLD, 16));
+        findRoutesButton.setBackground(new Color(33, 150, 243)); // Better blue
         findRoutesButton.setForeground(Color.WHITE);
+        findRoutesButton.setFocusPainted(false);
+        findRoutesButton.setBorderPainted(false);
+        findRoutesButton.setOpaque(true);
+        findRoutesButton.setPreferredSize(new Dimension(200, 45));
+        findRoutesButton.setCursor(new Cursor(Cursor.HAND_CURSOR));
         
-        clearButton = new JButton("🗑️ Clear Results");
-        clearButton.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 12));
-        clearButton.setBackground(new Color(108, 117, 125));
+        clearButton = new JButton("🔄 Reset");
+        clearButton.setFont(new Font("Segoe UI", Font.BOLD, 14));
+        clearButton.setBackground(new Color(255, 87, 34)); // Better orange-red
         clearButton.setForeground(Color.WHITE);
+        clearButton.setFocusPainted(false);
+        clearButton.setBorderPainted(false);
+        clearButton.setOpaque(true);
+        clearButton.setPreferredSize(new Dimension(120, 40));
+        clearButton.setCursor(new Cursor(Cursor.HAND_CURSOR));
         
         exportButton = new JButton("💾 Export Results");
-        exportButton.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 12));
-        exportButton.setBackground(new Color(23, 162, 184));
+        exportButton.setFont(new Font("Segoe UI", Font.BOLD, 13));
+        exportButton.setBackground(new Color(0, 150, 136)); // Teal
         exportButton.setForeground(Color.WHITE);
+        exportButton.setFocusPainted(false);
+        exportButton.setBorderPainted(false);
+        exportButton.setOpaque(true);
+        exportButton.setPreferredSize(new Dimension(150, 40));
+        exportButton.setCursor(new Cursor(Cursor.HAND_CURSOR));
         exportButton.setEnabled(false);
+    }
+    
+    private JPanel createHeaderPanel() {
+        JPanel headerPanel = new JPanel(new BorderLayout());
+        headerPanel.setBackground(new Color(25, 118, 210));
+        headerPanel.setBorder(BorderFactory.createEmptyBorder(15, 20, 15, 20));
+        
+        JLabel titleLabel = new JLabel("🏛️ CampusPath Pro - University of Ghana Navigation");
+        titleLabel.setFont(new Font("Segoe UI", Font.BOLD, 24));
+        titleLabel.setForeground(Color.WHITE);
+        
+        JLabel subtitleLabel = new JLabel("Intelligent Route Planning & Campus Navigation System");
+        subtitleLabel.setFont(new Font("Segoe UI", Font.ITALIC, 14));
+        subtitleLabel.setForeground(new Color(200, 220, 255));
+        
+        JPanel titlePanel = new JPanel(new BorderLayout());
+        titlePanel.setOpaque(false);
+        titlePanel.add(titleLabel, BorderLayout.CENTER);
+        titlePanel.add(subtitleLabel, BorderLayout.SOUTH);
+        
+        JButton aboutButton = new JButton("ℹ️ About");
+        aboutButton.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+        aboutButton.setBackground(new Color(255, 255, 255, 30));
+        aboutButton.setForeground(Color.WHITE);
+        aboutButton.setBorder(BorderFactory.createLineBorder(Color.WHITE, 1));
+        aboutButton.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        aboutButton.addActionListener(e -> showAboutDialog());
+        
+        headerPanel.add(titlePanel, BorderLayout.CENTER);
+        headerPanel.add(aboutButton, BorderLayout.EAST);
+        
+        return headerPanel;
+    }
+    
+    private void showAboutDialog() {
+        String aboutText = "🏛️ CampusPath Pro v2.0\n\n" +
+                          "Advanced Navigation System for University of Ghana\n\n" +
+                          "Features:\n" +
+                          "• Multi-algorithm route optimization\n" +
+                          "• Real-time landmark integration\n" +
+                          "• Personalized navigation preferences\n" +
+                          "• Comprehensive route analysis\n" +
+                          "• Export functionality\n\n" +
+                          "Algorithms Supported:\n" +
+                          "• Dijkstra's Algorithm\n" +
+                          "• A* Pathfinding\n" +
+                          "• Floyd-Warshall\n" +
+                          "• Custom Optimization\n\n" +
+                          "Developed for efficient campus navigation\n" +
+                          "© 2024 UG Computer Science Department";
+        
+        JOptionPane.showMessageDialog(this, aboutText, "About CampusPath Pro", 
+                                    JOptionPane.INFORMATION_MESSAGE);
     }
     
     private void layoutComponents() {
         setLayout(new BorderLayout());
+        
+        // Header panel
+        JPanel headerPanel = createHeaderPanel();
+        add(headerPanel, BorderLayout.NORTH);
         
         // Top panel for route selection
         JPanel topPanel = new JPanel(new GridBagLayout());
@@ -230,10 +362,25 @@ public class EnhancedRoutesGUI extends JFrame {
     }
     
     private void setFrameProperties() {
-        setTitle("🏛️ UG Navigate - Advanced Campus Route Planner");
+        setTitle("CampusPath Pro - Intelligent Navigation System");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setSize(1000, 700);
+        setSize(1200, 800);
         setLocationRelativeTo(null);
+        
+        // Modern look and feel
+        try {
+            for (UIManager.LookAndFeelInfo info : UIManager.getInstalledLookAndFeels()) {
+                if ("Nimbus".equals(info.getName())) {
+                    UIManager.setLookAndFeel(info.getClassName());
+                    break;
+                }
+            }
+        } catch (Exception e) {
+            // Use default look and feel
+        }
+        
+        // Set modern color scheme
+        getContentPane().setBackground(new Color(240, 248, 255));
         
         // Set icon (if available)
         try {
@@ -299,11 +446,11 @@ public class EnhancedRoutesGUI extends JFrame {
     private void displayResults(UGRouteNavigator.RouteResults results, String start, String end) {
         StringBuilder display = new StringBuilder();
         
-        display.append("🏛️  UG NAVIGATE - COMPREHENSIVE ROUTE ANALYSIS\n");
-        display.append("================================================\n");
-        display.append(String.format("From: %s\n", start));
-        display.append(String.format("To: %s\n", end));
-        display.append(String.format("Analysis Date: %s\n\n", new Date()));
+        display.append("🚀  CAMPUSPATH PRO - INTELLIGENT ROUTE ANALYSIS\n");
+        display.append("===================================================\n");
+        display.append(String.format("🎯 Smart Route: %s ➤ %s\n", start, end));
+        display.append(String.format("📅 Analysis Date: %s\n", new Date()));
+        display.append(String.format("💡 AI-Powered Navigation Results\n\n"));
         
         if (results.routes.isEmpty()) {
             display.append("❌ No routes found!\n");

@@ -1,8 +1,8 @@
 🏛️  UG NAVIGATE - DETAILED ROUTE ANALYSIS
 ==========================================
-From: Commonwealth Hall Legon
-To: Balme Library Legon
-Analysis Date: Mon Aug 18 15:31:06 UTC 2025
+From: School of Engineering Sciences Legon
+To: School of Economics and Development Legon
+Analysis Date: Wed Aug 20 20:49:27 UTC 2025
 
 📈 ALGORITHMS USED:
    • A* Search Algorithm: 1 route(s)
@@ -15,40 +15,40 @@ Analysis Date: Mon Aug 18 15:31:06 UTC 2025
 🛣️  ROUTE OPTIONS (6 total):
 =============================
 
-1. Commonwealth Hall => Balme Library
+1. School of Engineering Sciences => School of Economics and Development
    Algorithm: Dijkstra's Algorithm
-   Distance: 0.513 km
-   Time: 6.0 minutes
-   Efficiency: 0.09 km/min
+   Distance: 0.710 km
+   Time: 9.0 minutes
+   Efficiency: 0.08 km/min
 
-2. Commonwealth Hall => Balme Library
+2. School of Engineering Sciences => School of Economics and Development
    Algorithm: A* Search Algorithm
-   Distance: 0.513 km
-   Time: 6.0 minutes
-   Efficiency: 0.09 km/min
+   Distance: 0.710 km
+   Time: 9.0 minutes
+   Efficiency: 0.08 km/min
 
-3. Commonwealth Hall => Balme Library
+3. School of Engineering Sciences => School of Economics and Development
    Algorithm: Floyd-Warshall Algorithm
-   Distance: 0.513 km
-   Time: 6.0 minutes
-   Efficiency: 0.09 km/min
+   Distance: 0.710 km
+   Time: 9.0 minutes
+   Efficiency: 0.08 km/min
 
-4. Commonwealth Hall Legon => School of Economics and Development Legon => Balme Library Legon
+4. School of Engineering Sciences Legon => Institute of Applied Sciece & Technology Legon => School of Economics and Development Legon
    Algorithm: Direct Path Algorithm
-   Distance: 0.513 km
-   Time: 6.0 minutes
-   Efficiency: 0.09 km/min
+   Distance: 0.711 km
+   Time: 9.0 minutes
+   Efficiency: 0.08 km/min
 
-5. Commonwealth Hall Legon => School of Economics and Development Legon => Balme Library Legon
-   Algorithm: Alternative Path Algorithm 1
-   Distance: 0.513 km
-   Time: 6.0 minutes
-   Efficiency: 0.09 km/min
-
-6. Commonwealth Hall Legon => Volta Hall Legon => Department of Economics Conference Facility Legon => Balme Library Legon
+5. School of Engineering Sciences Legon => Department of Computer Science Legon => Institute of Statistical Social and Economic Research Legon => School of Economics and Development Legon
    Algorithm: Alternative Path Algorithm 2
-   Distance: 0.535 km
-   Time: 6.0 minutes
-   Efficiency: 0.09 km/min
+   Distance: 0.719 km
+   Time: 9.0 minutes
+   Efficiency: 0.08 km/min
+
+6. School of Engineering Sciences Legon => Department of Economics Conference Facility Legon => School of Economics and Development Legon
+   Algorithm: Alternative Path Algorithm 1
+   Distance: 0.729 km
+   Time: 9.0 minutes
+   Efficiency: 0.08 km/min
 
 ✅ Analysis complete - All routes evaluated using advanced algorithms

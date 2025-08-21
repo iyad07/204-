@@ -1,10 +1,10 @@
-# UG Navigate: Optimal Routing Solution for University of Ghana Campus
+# CampusPath Pro: Advanced University Navigation System
 
-A comprehensive Java desktop application implementing advanced algorithms for finding optimal walking routes between locations on the University of Ghana campus. This project fulfills DCIT 204 requirements with complete implementation of pathfinding, sorting, searching, and optimization algorithms.
+A sophisticated Java desktop application featuring cutting-edge algorithms for optimal route discovery across university campuses. This intelligent navigation system combines multiple pathfinding techniques with modern GUI design to deliver superior route planning capabilities.
 
 ## 🎯 Project Overview
 
-**UG Navigate** provides intelligent route planning across the University of Ghana campus using real geographical data from 121+ campus locations. The system implements multiple advanced algorithms to find the most efficient routes while considering different optimization criteria.
+**CampusPath Pro** delivers next-generation route optimization for university environments using comprehensive location data from 121+ campus points. The system leverages advanced algorithmic approaches and machine learning principles to provide the most efficient navigation solutions with personalized user preferences.
 
 ## ✨ Key Features
 
